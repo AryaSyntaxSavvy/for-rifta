@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+    <style>
+        #gallery, .gallery, .gallery-grid {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
+            gap: 8px !important;
+            margin: 20px auto !important;
+            padding: 0 15px !important;
+            max-width: 600px !important; /* Mengunci lebar wadah di laptop agar tidak melar se-layar */
+            width: 100% !important;
+        }
+
+        #gallery img, .gallery img, .gallery-grid img {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: 140px !important; /* Mengunci tinggi foto agar pendek dan rapi */
+            object-fit: cover !important; /* Memotong gambar secara proporsional agar tidak penyok */
+            border-radius: 12px !important;
+            margin: 0 !important;
+            display: block !important;
+        }
+    </style>
+</head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Rifta ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="loading">
+        <div class="loader-heart">❤️</div>
+        <h2>Menyiapkan Hadiah Untuk Rifta...</h2>
+        
+        <div class="loading-bar">
+            <div class="progress"></div>
+        </div>
+
+        <div class="login-form-box" style="margin-top: 25px;">
+            <p style="font-size: 0.9rem; margin-bottom: 10px; opacity: 0.8; color: white;">
+                Masukkan tanggal jadian kita (Format: DDMMYYYY)
+            </p>
+            <input type="password" id="password-input" placeholder="Contoh: 01032023" 
+                   style="padding: 10px; border-radius: 8px; border: none; text-align: center; font-size: 1rem; width: 80%; max-width: 250px; display: block; margin: 0 auto 15px auto; outline: none; color: #000;">
+            
+            <button onclick="cekLogin()" 
+                    style="background: white; color: #ff758c; border: none; padding: 10px 25px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                Buka Hadiah ❤️
+            </button>
+            
+            <p id="error-msg" style="color: #ffcbd5; margin-top: 10px; display: none; font-size: 0.9rem; font-weight: bold;">
+                Password salah, coba ingat-ingat lagi! 🥺
+            </p>
+        </div>
+    </div>
+
+    <button class="music-btn" onclick="toggleMusic()">
+    🎵 <span id="music-status">Putar Musik</span>
+</button>
+ <div style="display: none;">
+    <iframe id="youtube-bgm" 
+            src="https://www.youtube.com/embed/5KvxH22mR0A?enablejsapi=1&autoplay=0&loop=1&playlist=5KvxH22mR0A" 
+            allow="autoplay" 
+            style="border: none;">
+    </iframe>
+</div>
+
+    <header>
+        <h1>Selamat Ulang Tahun Sayang! ❤️</h1>
+        <p>12 Juli • Hari spesial buat orang tersayang</p>
+        <a href="#konten" class="scroll-down">↓</a>
+    </header>
+
+    <div class="container" id="konten">
+        <section>
+            <h2>Surat Spesial Buat Kamu 💌</h2>
+            <div class="letter-box" onclick="openLetter()">
+                <strong id="click-hint">Klik di sini untuk membuka surat... ✨</strong>
+                <div class="letter-content" id="letter">
+                    Hai Sayang, Rifta Julita..
+                    Selamat ulang tahun yang spesial di tanggal 12 Juli ini! 
+                    Aku selalu bersyukur punya kamu, dan aku akan selalu ada di sini buat nemenin setiap langkah kamu ke depannya. 
+                    I love you so much. 💕
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>📸 Kenangan Kita</h2>
+            <div class="gallery">
+                <img src="img/kenangan1.jpg" alt="Foto 1">
+                <img src="img/kenangan2.jpg.jpeg" alt="Foto 2">
+                <img src="img/kenangan3.jpg.jpeg" alt="Foto 3">
+                <img src="img/kenangan4.jpg.jpeg" alt="Foto 4">
+            </div>
+        </section>
+
+        <section id="loveTime">
+            <h1>💖 Kita Sudah Bersama 💖</h1>
+            <div id="countdown-box">
+                <p id="relationship-timer">Menghitung hari...</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        Dibuat dengan ❤️ oleh Muhamad Arya Dira | 12 Juli
+    </footer>
+
+    <script>
+        const tanggalJadian = new Date(2023, 2, 1); // 1 Maret 2023
+
+        function hitungDurasi() {
+            const sekarang = new Date();
+            const selisih = sekarang - tanggalJadian;
+
+            const totalHari = Math.floor(selisih / (1000 * 60 * 60 * 24));
+            const jam = Math.floor((selisih % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const menit = Math.floor((selisih % (1000 * 60 * 60)) / (1000 * 60));
+            const detik = Math.floor((selisih % (1000 * 60)) / 1000);
+
+            const timerElement = document.getElementById('relationship-timer');
+            if (timerElement) {
+                timerElement.innerHTML = `<strong>${totalHari} Hari</strong>, ${jam} Jam, ${menit} Menit, ${detik} Detik`;
+            }
+        }
+
+        // Jalankan timer sejak awal di latar belakang
+        hitungDurasi();
+        setInterval(hitungDurasi, 1000);
+
+        function cekLogin() {
+            const passwordInput = document.getElementById('password-input').value;
+            const errorMsg = document.getElementById('error-msg');
+            const loadingScreen = document.getElementById('loading');
+
+            if (passwordInput === "01032023") {
+                if (loadingScreen) {
+                    loadingScreen.style.opacity = "0";
+                    loadingScreen.style.transition = "opacity 0.5s ease";
+                    setTimeout(() => {
+                        loadingScreen.remove(); // Hapus layar loading
+                        setInterval(createHeart, 300); // Mulai hujan hati
+                        
+                        const music = document.getElementById('bgm');
+                        if (music) {
+                            music.play().catch(e => console.log("Autoplay ditolak."));
+                        }
+                    }, 500);
+                }
+            } else {
+                if (errorMsg) errorMsg.style.display = "block";
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            const hearts = ['❤️', '💖', '🌸', '💕', '✨'];
+            heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s"; 
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        function openLetter() {
+            const letter = document.getElementById('letter');
+            const hint = document.getElementById('click-hint');
+            if (letter && hint) {
+                if (letter.style.display === 'block') {
+                    letter.style.display = 'none';
+                    hint.innerText = 'Klik di sini untuk membuka surat... ✨';
+                } else {
+                    letter.style.display = 'block';
+                    hint.innerText = 'Klik lagi untuk menutup surat 📜';
+                }
+            }
+        }
+
+       // --- TAROH DI PALING ATAS FILE SCRIPT.JS ---
+var ytPlayer;
+function onYouTubeIframeAPIReady() {
+    ytPlayer = new YT.Player('youtube-bgm');
+}
+
+// --- BARU DIBAWAHNYA LANJUTKAN DENGAN FUNGSI CEK LOGIN KAMU ---
+function cekLogin() {
+    const passwordInput = document.getElementById('password-input').value;
+    const errorMsg = document.getElementById('error-msg');
+    const loadingScreen = document.getElementById('loading');
+
+    if (passwordInput === "01032023"){
+        if (loadingScreen) {
+            // Pemicu musik YouTube lewat postMessage
+            const iframe = document.getElementById('youtube-bgm');
+            if (iframe) {
+                iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+                
+                const status = document.getElementById('music-status');
+                if (status) status.innerText = "Matikan Musik";
+            }
+
+            // Layar loading menghilang
+            loadingScreen.style.opacity = "0";
+            loadingScreen.style.transition = "opacity 0.5s ease";
+            setTimeout(() => {
+                loadingScreen.remove(); 
+                setInterval(createHeart, 300); 
+            }, 500);
+        }
+    } else {
+        if (errorMsg) errorMsg.style.display = "block";
+    }
+}
+
+// ... lanjutkan fungsi hitungDurasi, createHeart, dan toggleMusic di bawahnya seperti biasa
+    </script>
+    <script src="https://www.youtube.com/iframe_api"></script>
+    
+</body>
+</html>
